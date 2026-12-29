@@ -4,8 +4,8 @@
 // Only () [] {} count; every other byte is ignored. Lines end at LF only.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
-const inputDir = "/input";
-const outputDir = "/output";
+const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const name = readdirSync(inputDir).find((n) => n.endsWith(".in"));
 if (!name) process.exit(0);
 const id = name.slice(0, -3);
